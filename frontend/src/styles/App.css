@@ -1,0 +1,12 @@
+.dsk-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dsk-base);
+}
+
+.dsk-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

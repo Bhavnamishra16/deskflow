@@ -1,0 +1,145 @@
+.kboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  padding: 1rem 1.5rem 2.5rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 70vh;
+  align-items: start;
+}
+
+@media (max-width: 1100px) { .kboard { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .kboard { grid-template-columns: 1fr; } }
+
+/* ── Column ──────────────────────────────────────────────── */
+.kboard__col {
+  background: var(--dsk-plate-2);
+  border: 1px solid var(--dsk-rim);
+  border-radius: var(--dsk-r-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  transition:
+    background var(--dsk-duration),
+    outline var(--dsk-duration);
+  overflow: hidden;
+}
+
+/* ── Column header ───────────────────────────────────────── */
+.kboard__col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.9rem 0.65rem;
+  border-bottom: 1px solid var(--dsk-rim);
+  background: var(--dsk-plate);
+}
+
+.kboard__col-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kboard__col-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--col-color);
+  flex-shrink: 0;
+}
+
+.kboard__col-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--col-color);
+}
+
+.kboard__col-count {
+  font-family: var(--dsk-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dsk-ink-3);
+  background: var(--dsk-plate-3);
+  border: 1px solid var(--dsk-rim);
+  border-radius: 99px;
+  min-width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* ── Column body ─────────────────────────────────────────── */
+.kboard__col-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 60px;
+}
+
+/* ── Empty state ─────────────────────────────────────────── */
+.kboard__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 2rem 0;
+  color: var(--dsk-ink-3);
+  font-size: 0.78rem;
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--dsk-mono);
+}
+
+.kboard__empty-icon {
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0.4;
+}
+
+/* ── Drop hint ───────────────────────────────────────────── */
+.kboard__drop-hint {
+  border: 1px dashed var(--dsk-fire);
+  border-radius: var(--dsk-r-md);
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dsk-fire);
+  font-family: var(--dsk-mono);
+  opacity: 0.7;
+  animation: dsk-up 0.15s ease both;
+}
+
+/* ── Loading / error state ───────────────────────────────── */
+.kboard__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 5rem 1.5rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  color: var(--dsk-ink-3);
+}
+
+.kboard__state--error { color: var(--dsk-bad); }
+
+.kboard__state-icon { font-size: 2.5rem; }
+
+.kboard__state-msg {
+  font-size: 0.9rem;
+  color: inherit;
+}

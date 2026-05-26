@@ -1,0 +1,56 @@
+.rack {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.rack__toast {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--dsk-plate);
+  border: 1px solid var(--dsk-rim);
+  border-left: 3px solid transparent;
+  border-radius: var(--dsk-r-md);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  min-width: 260px;
+  max-width: 360px;
+  box-shadow: var(--dsk-shadow);
+  pointer-events: all;
+  animation: dsk-toast-in 0.25s var(--dsk-ease) both;
+}
+
+.rack__toast--ok   { border-left-color: var(--dsk-ok);   }
+.rack__toast--bad  { border-left-color: var(--dsk-bad);  }
+.rack__toast--warn { border-left-color: var(--dsk-warn); }
+.rack__toast--info { border-left-color: var(--dsk-fire); }
+
+.rack__icon {
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+}
+.rack__toast--ok   .rack__icon { color: var(--dsk-ok);   }
+.rack__toast--bad  .rack__icon { color: var(--dsk-bad);  }
+.rack__toast--warn .rack__icon { color: var(--dsk-warn); }
+.rack__toast--info .rack__icon { color: var(--dsk-fire); }
+
+.rack__msg { flex: 1; color: var(--dsk-ink); line-height: 1.4; }
+
+.rack__close {
+  color: var(--dsk-ink-3);
+  font-size: 0.7rem;
+  padding: 2px 4px;
+  border-radius: var(--dsk-r-sm);
+  flex-shrink: 0;
+  transition: color var(--dsk-duration);
+}
+.rack__close:hover { color: var(--dsk-ink); }

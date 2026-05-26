@@ -1,0 +1,174 @@
+.cmdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1.5rem 0.9rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--dsk-rim);
+}
+
+.cmdbar__filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Field wrapper ───────────────────────────────────────── */
+.cmdbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cmdbar__field-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--dsk-ink-3);
+}
+
+.cmdbar__select {
+  background: var(--dsk-plate-3);
+  border: 1px solid var(--dsk-rim);
+  color: var(--dsk-ink);
+  border-radius: var(--dsk-r-sm);
+  padding: 0.38rem 1.8rem 0.38rem 0.65rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%237a6e5a' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  transition: border-color var(--dsk-duration);
+}
+
+.cmdbar__select:focus {
+  outline: none;
+  border-color: var(--dsk-fire);
+  box-shadow: 0 0 0 2px var(--dsk-fire-glow);
+}
+
+/* ── Toggle switch ───────────────────────────────────────── */
+.cmdbar__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  padding-top: 16px; /* align with selects */
+}
+
+.cmdbar__toggle input { display: none; }
+
+.cmdbar__toggle-track {
+  width: 32px;
+  height: 18px;
+  background: var(--dsk-plate-3);
+  border: 1px solid var(--dsk-rim);
+  border-radius: 99px;
+  position: relative;
+  transition: background var(--dsk-duration), border-color var(--dsk-duration);
+  flex-shrink: 0;
+}
+
+.cmdbar__toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--dsk-ink-3);
+  transition: transform var(--dsk-duration), background var(--dsk-duration);
+}
+
+.cmdbar__toggle input:checked + .cmdbar__toggle-track {
+  background: var(--dsk-fire-glow);
+  border-color: var(--dsk-fire);
+}
+
+.cmdbar__toggle input:checked + .cmdbar__toggle-track::after {
+  background: var(--dsk-fire);
+  transform: translateX(14px);
+}
+
+.cmdbar__toggle-label {
+  font-size: 0.82rem;
+  color: var(--dsk-ink-2);
+}
+
+/* ── Filter action buttons ───────────────────────────────── */
+.cmdbar__actions {
+  display: flex;
+  gap: 0.4rem;
+  padding-top: 16px;
+}
+
+.cmdbar__btn {
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--dsk-r-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--dsk-duration);
+}
+
+.cmdbar__btn--apply {
+  background: var(--dsk-plate-3);
+  border: 1px solid var(--dsk-rim-hot);
+  color: var(--dsk-ink);
+}
+.cmdbar__btn--apply:hover {
+  border-color: var(--dsk-fire);
+  color: var(--dsk-fire);
+}
+
+.cmdbar__btn--clear {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dsk-ink-3);
+  font-size: 0.78rem;
+}
+.cmdbar__btn--clear:hover { color: var(--dsk-bad); }
+
+/* ── New Ticket button ───────────────────────────────────── */
+.cmdbar__new {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--dsk-fire);
+  color: #000;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--dsk-r-sm);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: var(--dsk-glow-fire);
+  transition: box-shadow var(--dsk-duration), transform var(--dsk-duration);
+  white-space: nowrap;
+}
+
+.cmdbar__new:hover {
+  box-shadow: 0 0 28px rgba(245,158,11,.4);
+  transform: translateY(-1px);
+}
+.cmdbar__new:active { transform: translateY(0); }
+
+.cmdbar__new-plus {
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cmdbar__new-kbd {
+  background: rgba(0,0,0,0.2);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.65rem;
+  font-family: var(--dsk-mono);
+  font-weight: 700;
+  margin-left: 0.15rem;
+}

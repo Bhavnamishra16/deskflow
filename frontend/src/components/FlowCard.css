@@ -1,0 +1,204 @@
+.flow {
+  background: var(--dsk-plate);
+  border: 1px solid var(--dsk-rim);
+  border-left: 3px solid transparent;
+  border-radius: var(--dsk-r-md);
+  padding: 0.85rem 0.85rem 0.85rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  cursor: grab;
+  transition:
+    border-color var(--dsk-duration),
+    box-shadow var(--dsk-duration),
+    opacity var(--dsk-duration),
+    transform var(--dsk-duration);
+  animation: dsk-up 0.2s var(--dsk-ease) both;
+}
+
+.flow:hover {
+  border-color: var(--dsk-rim-hot);
+  box-shadow: var(--dsk-shadow-sm);
+}
+
+/* Priority-coloured left accent */
+.flow--urgent { border-left-color: var(--dsk-p-urgent); }
+
+/* Saving / optimistic state */
+.flow--saving { opacity: 0.5; cursor: default; }
+.flow--saving::after {
+  content: 'saving…';
+  position: absolute;
+  top: 6px; right: 6px;
+  font-size: 0.65rem;
+  color: var(--dsk-ink-3);
+  font-family: var(--dsk-mono);
+}
+
+/* Dragging ghost */
+.flow--dragging { opacity: 0.35; transform: scale(0.97); cursor: grabbing; }
+
+/* SLA breach state */
+.flow--breached { border-color: rgba(244, 63, 94, 0.35); }
+.flow--breached:hover { box-shadow: 0 0 0 2px rgba(244,63,94,.12); }
+
+/* ── Breach banner ───────────────────────────────────────── */
+.flow__breach {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--dsk-bad);
+  background: rgba(244,63,94,.1);
+  border-radius: 3px;
+  padding: 2px 7px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* ── Head row: ref + age ─────────────────────────────────── */
+.flow__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flow__ref {
+  font-family: var(--dsk-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--dsk-ink-3);
+  letter-spacing: 0.05em;
+}
+
+.flow__age {
+  font-size: 0.72rem;
+  color: var(--dsk-ink-3);
+  font-family: var(--dsk-mono);
+  transition: color var(--dsk-duration);
+}
+.flow__age--amber { color: var(--dsk-fire); }
+.flow__age--red   { color: var(--dsk-bad); font-weight: 700; }
+
+/* ── Priority badge ──────────────────────────────────────── */
+.flow__priority {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--p-color);
+}
+
+.flow__priority-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p-color);
+  flex-shrink: 0;
+}
+
+.flow--urgent .flow__priority-dot {
+  animation: dsk-pulse-dot 1.4s infinite;
+}
+
+/* ── Subject ─────────────────────────────────────────────── */
+.flow__subject {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--dsk-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Email ───────────────────────────────────────────────── */
+.flow__email {
+  font-size: 0.72rem;
+  color: var(--dsk-ink-3);
+  font-family: var(--dsk-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Status chip ─────────────────────────────────────────── */
+.flow__status {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--s-color);
+  border: 1px solid var(--s-color);
+  border-radius: 99px;
+  padding: 2px 8px;
+  opacity: 0.85;
+}
+
+/* ── Inline error ────────────────────────────────────────── */
+.flow__error {
+  font-size: 0.72rem;
+  color: var(--dsk-bad);
+  background: rgba(244,63,94,.08);
+  padding: 4px 7px;
+  border-radius: var(--dsk-r-sm);
+}
+
+/* ── Transition move buttons ─────────────────────────────── */
+.flow__moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.flow__move-btn {
+  flex: 1;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: var(--dsk-r-sm);
+  border: 1px solid var(--dsk-rim-hot);
+  color: var(--dsk-ink-2);
+  background: transparent;
+  transition: all var(--dsk-duration);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.flow__move-btn:hover:not(:disabled) {
+  background: var(--dsk-fire-glow);
+  border-color: var(--dsk-fire);
+  color: var(--dsk-fire);
+}
+
+.flow__move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── Delete button ───────────────────────────────────────── */
+.flow__remove {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  font-size: 0.7rem;
+  color: var(--dsk-ink-3);
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--dsk-duration), background var(--dsk-duration);
+}
+
+.flow__remove:hover:not(:disabled) {
+  color: var(--dsk-bad);
+  background: rgba(244,63,94,.1);
+}
+
+.flow__remove:disabled { opacity: 0.25; cursor: not-allowed; }

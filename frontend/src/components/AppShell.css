@@ -1,0 +1,122 @@
+.shell {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 12, 9, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--dsk-rim);
+}
+
+.shell__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Brand ───────────────────────────────────────────────── */
+.shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.shell__logo-wrap {
+  width: 34px;
+  height: 34px;
+  background: var(--dsk-fire);
+  border-radius: var(--dsk-r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--dsk-glow-fire);
+}
+
+.shell__logo-mark {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #000;
+  letter-spacing: -0.05em;
+}
+
+.shell__title-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 2px;
+}
+
+.shell__title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--dsk-ink);
+  letter-spacing: -0.02em;
+}
+
+.shell__sub {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--dsk-ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--dsk-mono);
+}
+
+/* ── Right side ──────────────────────────────────────────── */
+.shell__right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shell__hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 0.72rem;
+  font-family: var(--dsk-mono);
+  font-weight: 700;
+  background: var(--dsk-plate-3);
+  border: 1px solid var(--dsk-rim-hot);
+  border-bottom-width: 2px;
+  border-radius: var(--dsk-r-sm);
+  color: var(--dsk-fire);
+}
+
+.shell__hint-label {
+  font-size: 0.72rem;
+  color: var(--dsk-ink-3);
+  margin-right: 1rem;
+}
+
+.shell__pulse-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--dsk-plate-3);
+  border: 1px solid var(--dsk-rim);
+  border-radius: 99px;
+  padding: 4px 10px 4px 8px;
+}
+
+.shell__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dsk-ok);
+  animation: dsk-pulse-dot 2.2s infinite;
+}
+
+.shell__pulse-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--dsk-ok);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--dsk-mono);
+}
